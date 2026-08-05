@@ -1,0 +1,61 @@
+{
+  "name": "weinc-quick-build",
+  "displayName": "WeInc Quick Build",
+  "description": "Turn selected text into a live website with WeInc, the AI website builder. Select a description, run one command, and get a real site at we.inc.",
+  "version": "1.0.0",
+  "publisher": "weinc",
+  "license": "MIT",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "ai website builder",
+    "website generator",
+    "landing page",
+    "site builder",
+    "weinc",
+    "no-code",
+    "web development"
+  ],
+  "homepage": "https://we.inc",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/umairalisadaqat/weinc-vscode-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/umairalisadaqat/weinc-vscode-extension/issues"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onCommand:weinc.buildFromText",
+    "onCommand:weinc.openDashboard"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "weinc.buildFromText",
+        "title": "WeInc: Build a website from this text"
+      },
+      {
+        "command": "weinc.openDashboard",
+        "title": "WeInc: Open dashboard"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "weinc.buildFromText",
+          "when": "editorHasSelection",
+          "group": "9_weinc"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "package": "npx @vscode/vsce package --no-dependencies"
+  }
+}
